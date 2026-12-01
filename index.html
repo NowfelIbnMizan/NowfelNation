@@ -151,6 +151,15 @@
         .nav-cta { color: var(--accent-green); text-decoration: none; font-weight: 700; }
         .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
         .nav-links a:hover { color: var(--accent-green); }
+        /* --- VIBE SCHOOL ANNOUNCEMENT --- */
+        .announce { position: relative; z-index: 10; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.75rem; padding: 0.65rem 1.25rem; background: rgba(197, 248, 42, 0.08); border-bottom: 1px solid rgba(197, 248, 42, 0.22); color: var(--text-main); text-decoration: none; font-size: 0.9rem; line-height: 1.4; text-align: center; transition: background 0.3s; }
+        .announce:hover { background: rgba(197, 248, 42, 0.14); }
+        .announce-pill { background: var(--accent-green); color: #050505; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 999px; }
+        .announce-go { color: var(--accent-green); font-weight: 700; white-space: nowrap; }
+        .announce-short { display: none; }
+        @media (max-width: 640px) { .announce { font-size: 0.82rem; flex-wrap: nowrap; padding: 0.6rem 1rem; } .announce-long { display: none; } .announce-short { display: inline; } }
+        .announce:focus-visible { outline: 2px solid var(--accent-green); outline-offset: -2px; }
+        .nav-links a.nav-new { color: var(--accent-green); }
         @media (min-width: 768px) { .nav-links { gap: 2.5rem; order: 0; width: auto; } }
 
         /* --- HERO --- */
@@ -452,6 +461,13 @@
 </head>
 <body>
 
+    <a class="announce" href="https://vibeschool.nowfel.dev">
+        <span class="announce-pill">New</span>
+        <span class="announce-long">Vibe School: the tech decisions behind your vibe-coded apps, in plain words.</span>
+        <span class="announce-short">Vibe School: tech decisions, in plain words.</span>
+        <span class="announce-go">Try it &rarr;</span>
+    </a>
+
     <div class="unicorn-bg-wrapper" aria-hidden="true">
         <div data-us-project="dZWG49EzH9nKRfvQbwdN" style="width:100%; height: 100%"></div>
     </div>
@@ -469,6 +485,7 @@
                 <a href="#projects">Projects</a>
                 <a href="#services">Services</a>
                 <a href="#contact">Contact</a>
+                <a href="https://vibeschool.nowfel.dev" class="nav-new">Vibe School &nearr;</a>
             </div>
             <a href="/Nowfel-Ibn-Mizan-CV.pdf" download class="nav-cta">Download CV &darr;</a>
         </nav>
