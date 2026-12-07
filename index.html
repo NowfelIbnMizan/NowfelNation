@@ -148,7 +148,10 @@
         /* client strip */
         .clients { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 34px; padding-block: 26px; border-bottom: 1px solid var(--line); }
         .clients .lbl { font-size: 14px; color: var(--muted); }
-        .clients b { font-size: 18px; font-weight: 700; color: var(--soft); }
+        .clients .client { font-size: 18px; font-weight: 700; color: var(--soft); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+        .clients .client .ic { font-size: 14px; opacity: 0; transition: opacity .2s; }
+        .clients .client:hover { color: var(--text); }
+        .clients .client:hover .ic, .clients .client:focus-visible .ic { opacity: 1; }
 
         /* sections */
         section.block { padding-block: 96px; }
@@ -233,6 +236,8 @@
         .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
         .job h3 { font-size: 19px; }
         .job .co { color: var(--coral); font-weight: 600; }
+        .job .co a { color: var(--coral); text-decoration: underline; text-decoration-color: rgba(255,122,89,.35); text-underline-offset: 3px; }
+        .job .co a:hover { text-decoration-color: var(--coral); }
         .job time { color: var(--muted); font-size: 15px; }
         .job p { color: var(--muted); margin-top: 8px; font-size: 16px; line-height: 1.55; }
         .job p b { color: var(--soft); font-weight: 600; }
@@ -343,7 +348,7 @@
 
     <div class="wrap clients" aria-label="Brands whose affiliate programs I have run">
         <span class="lbl">Programs I've run</span>
-        <b>Truely</b><b>Dux-Soup</b><b>The Hair Diagram</b><b>Teabloom</b><b>REsimpli</b><b>iFax</b><b>FillHQ</b>
+        <a class="client" href="https://truely.com" target="_blank" rel="noopener">Truely<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="client" href="https://www.dux-soup.com" target="_blank" rel="noopener">Dux-Soup<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="client" href="https://thehairdiagram.com" target="_blank" rel="noopener">The Hair Diagram<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="client" href="https://www.teabloom.com" target="_blank" rel="noopener">Teabloom<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="client" href="https://resimpli.com" target="_blank" rel="noopener">REsimpli<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="client" href="https://www.ifaxapp.com" target="_blank" rel="noopener">iFax<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a class="client" href="https://www.fillhq.com" target="_blank" rel="noopener">FillHQ<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
 
     <section class="block wrap" id="services" aria-labelledby="svc-h">
@@ -427,9 +432,9 @@
     <section class="block wrap" id="results" aria-labelledby="res-h">
         <div class="head"><h2 id="res-h">What partners have earned my clients</h2></div>
         <div class="results">
-            <div class="result"><strong>Dux-Soup</strong><span><em>$658,645</em> in affiliate revenue in 2023, a record year, with no paid ads</span></div>
-            <div class="result"><strong>The Hair Diagram</strong><span>From $0 to <em>$50,000 a month</em> in program revenue</span></div>
-            <div class="result"><strong>Truely Travel eSIM</strong><span>A global affiliate channel built from scratch to <em>$11,500 a month</em></span></div>
+            <div class="result"><strong><a href="https://www.dux-soup.com" target="_blank" rel="noopener" style="color:inherit">Dux-Soup</a></strong><span><em>$658,645</em> in affiliate revenue in 2023, a record year, with no paid ads</span></div>
+            <div class="result"><strong><a href="https://thehairdiagram.com" target="_blank" rel="noopener" style="color:inherit">The Hair Diagram</a></strong><span>From $0 to <em>$50,000 a month</em> in program revenue</span></div>
+            <div class="result"><strong><a href="https://truely.com" target="_blank" rel="noopener" style="color:inherit">Truely Travel eSIM</a></strong><span>A global affiliate channel built from scratch to <em>$11,500 a month</em></span></div>
             <div class="result"><strong>All programs</strong><span><em>2,100+ partners</em> recruited and onboarded</span></div>
         </div>
     </section>
@@ -488,15 +493,15 @@
                 <div class="skills"><span>HubSpot</span><span>Salesforce</span><span>Marketo</span><span>Ahrefs</span><span>SEMrush</span><span>SalesHandy</span><span>ClickUp</span></div>
             </div>
             <ol class="jobs">
-                <li class="job"><div class="job-top"><h3>Affiliate Partnerships Manager <span class="co">Truely Travel eSIM</span></h3><time>May 2025 – now</time></div>
+                <li class="job"><div class="job-top"><h3>Affiliate Partnerships Manager <span class="co"><a href="https://truely.com" target="_blank" rel="noopener">Truely Travel eSIM</a></span></h3><time>May 2025 – now</time></div>
                     <p><b>Built the global affiliate network from zero to $11,500 a month</b>, sourcing 5,000+ qualified leads with Ahrefs and intent-based keyword mapping. <b>Designed a first-click attribution model</b> that stopped paid-ad cannibalisation and cut coupon fraud.</p></li>
-                <li class="job"><div class="job-top"><h3>Assistant Head of Affiliate Management <span class="co">MonsterClaw LLC</span></h3><time>Nov 2024 – Jul 2025</time></div>
+                <li class="job"><div class="job-top"><h3>Assistant Head of Affiliate Management <span class="co"><a href="https://monsterclaw.com" target="_blank" rel="noopener">MonsterClaw LLC</a></span></h3><time>Nov 2024 – Jul 2025</time></div>
                     <p>Managed affiliate programs for SaaS and eCommerce clients, improved team workflows and reviewed team performance.</p></li>
-                <li class="job"><div class="job-top"><h3>Affiliate Partnerships Manager, multiple clients <span class="co">Dux-Soup, The Hair Diagram, Teabloom, iFax, FillHQ, REsimpli</span></h3><time>2022 – 2025</time></div>
+                <li class="job"><div class="job-top"><h3>Affiliate Partnerships Manager, multiple clients <span class="co"><a href="https://www.dux-soup.com" target="_blank" rel="noopener">Dux-Soup</a>, <a href="https://thehairdiagram.com" target="_blank" rel="noopener">The Hair Diagram</a>, <a href="https://www.teabloom.com" target="_blank" rel="noopener">Teabloom</a>, <a href="https://www.ifaxapp.com" target="_blank" rel="noopener">iFax</a>, <a href="https://www.fillhq.com" target="_blank" rel="noopener">FillHQ</a>, <a href="https://resimpli.com" target="_blank" rel="noopener">REsimpli</a></span></h3><time>2022 – 2025</time></div>
                     <p><b>Grew The Hair Diagram from $0 to $50,000 a month</b> and drove <b>Dux-Soup's record year</b> without paid ads. <b>Recruited 2,100+ partners</b> across UpPromote, TikTok Shop, ShareASale, FirstPromoter and Impact.</p></li>
-                <li class="job"><div class="job-top"><h3>Sr. Digital Marketing Executive <span class="co">MonsterClaw LLC</span></h3><time>Jul 2020 – Oct 2024</time></div>
+                <li class="job"><div class="job-top"><h3>Sr. Digital Marketing Executive <span class="co"><a href="https://monsterclaw.com" target="_blank" rel="noopener">MonsterClaw LLC</a></span></h3><time>Jul 2020 – Oct 2024</time></div>
                     <p>Led project planning for many clients, plus lead generation and partnership nurturing.</p></li>
-                <li class="job"><div class="job-top"><h3>Jr. Client Relations Executive <span class="co">Forethought PR</span></h3><time>Apr 2019 – Jan 2020</time></div>
+                <li class="job"><div class="job-top"><h3>Jr. Client Relations Executive <span class="co"><a href="https://forethoughtpr.com" target="_blank" rel="noopener">Forethought PR</a></span></h3><time>Apr 2019 – Jan 2020</time></div>
                     <p>Client relations for accounts including Samsung and BRAC, with daily, monthly and annual PR reports.</p></li>
             </ol>
         </div>
