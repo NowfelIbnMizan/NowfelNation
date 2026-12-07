@@ -7,7 +7,7 @@
     <meta name="description" content="Nowfel Ibn Mizan: affiliate and partnerships manager with 6+ years growing programs for SaaS and eCommerce brands, and a vibe-coder who builds websites, apps and games. Portfolio, CV and consulting services.">
     <meta name="author" content="Nowfel Ibn Mizan">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#050505">
+    <meta name="theme-color" content="#0F1B2D">
     <link rel="canonical" href="https://nowfel.dev/">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -66,981 +66,637 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://api.iconify.design" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Icons: deferred so they never block first paint -->
-    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js" defer></script>
-    <!-- Mark JS as available so scroll animations only hide content when they can reveal it -->
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>document.documentElement.classList.add('js');</script>
 
     <style>
-        /* --- 1. RESET & VARIABLES --- */
         :root {
-            --bg-color: #050505;
-            --card-bg: #0B0C10;
-            --text-main: #ffffff;
-            --text-muted: #9CA3AF;
-            --accent-green: #C5F82A;
-            --accent-blue: #397BFF;
-            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --navy: #0F1B2D;
+            --panel: #16263D;
+            --line: #24395A;
+            --edge: #2C4262;
+            --text: #E9EEF5;
+            --soft: #C9D4E2;
+            --muted: #9FB0C4;
+            --coral: #FF7A59;
+            --sky: #6CC3FF;
+            --radius: 16px;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+        body { background: var(--navy); color: var(--text); font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        a { color: var(--sky); }
+        a:hover { color: #A8DCFF; }
+        img, svg { display: block; }
+        .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        @media (min-width: 768px) { .wrap { padding: 0 32px; } }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: var(--font-main);
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+        /* icons */
+        .ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-        /* --- UNICORN STUDIO BACKGROUND --- */
-        .unicorn-bg-wrapper {
-            position: fixed; /* Fixed so it stays while scrolling */
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            opacity: 0.4;
-            pointer-events: none;
-        }
+        /* focus + utility */
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; border-radius: 6px; }
+        .sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-        /* --- LAYOUT UTILS --- */
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-        }
-        @media (min-width: 768px) { .container { padding: 0 2rem; } }
-        
-        .section-padding { padding: 4rem 0; }
-        @media (min-width: 768px) { .section-padding { padding: 6rem 0; } }
-        
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-        .section-title span { color: var(--accent-green); }
-        
-        .section-subtitle {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin-bottom: 3rem;
-            line-height: 1.6;
-        }
+        /* buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; border: 1.5px solid transparent; transition: background .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; font-family: inherit; }
+        .btn-primary { background: var(--coral); color: var(--navy); }
+        .btn-primary:hover { background: #FF9477; color: var(--navy); transform: translateY(-1px); }
+        .btn-line { border-color: var(--sky); color: var(--sky); background: transparent; }
+        .btn-line:hover { background: rgba(108,195,255,.1); color: var(--sky); }
+        .btn-quiet { border-color: var(--edge); color: var(--text); background: transparent; }
+        .btn-quiet:hover { border-color: var(--soft); color: var(--text); }
 
-        /* --- NAV --- */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem 0;
-            position: relative;
-            z-index: 10;
-        }
-        .logo { font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; color: #fff; text-decoration: none; }
-        @media (min-width: 768px) { .logo { font-size: 1.4rem; } }
-        .logo-mark { color: var(--accent-green); }
-        .logo span { color: var(--accent-green); }
-        nav { flex-wrap: wrap; row-gap: 1rem; }
-        .nav-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; order: 3; width: 100%; }
-        .nav-links a { font-size: 0.9rem; padding: 0.35rem 0; }
-        @media (min-width: 768px) { .nav-links a { font-size: 0.95rem; padding: 0; } }
-        .nav-cta { color: var(--accent-green); text-decoration: none; font-weight: 700; }
-        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: 0.3s; }
-        .nav-links a:hover { color: var(--accent-green); }
-        /* --- VIBE SCHOOL ANNOUNCEMENT --- */
-        .announce { position: relative; z-index: 10; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.75rem; padding: 0.65rem 1.25rem; background: rgba(197, 248, 42, 0.08); border-bottom: 1px solid rgba(197, 248, 42, 0.22); color: var(--text-main); text-decoration: none; font-size: 0.9rem; line-height: 1.4; text-align: center; transition: background 0.3s; }
-        .announce:hover { background: rgba(197, 248, 42, 0.14); }
-        .announce-pill { background: var(--accent-green); color: #050505; font-weight: 800; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.15rem 0.55rem; border-radius: 999px; }
-        .announce-go { color: var(--accent-green); font-weight: 700; white-space: nowrap; }
-        .announce-short { display: none; }
-        @media (max-width: 640px) { .announce { font-size: 0.82rem; flex-wrap: nowrap; padding: 0.6rem 1rem; } .announce-long { display: none; } .announce-short { display: inline; } }
-        .announce:focus-visible { outline: 2px solid var(--accent-green); outline-offset: -2px; }
-        .nav-links a.nav-new { color: var(--accent-green); }
-        @media (min-width: 768px) { .nav-links { gap: 2.5rem; order: 0; width: auto; } }
+        /* announcement */
+        .announce { display: flex; justify-content: center; align-items: center; gap: 6px 12px; flex-wrap: wrap; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); color: var(--soft); text-decoration: none; font-size: 15px; text-align: center; }
+        .announce:hover { color: var(--text); background: #1A2D47; }
+        .announce strong { color: var(--text); }
+        .announce .go { color: var(--coral); font-weight: 700; white-space: nowrap; }
+        @media (max-width: 640px) { .announce .long { display: none; } }
 
-        /* --- HERO --- */
-        .hero {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 4rem;
-            padding: 4rem 0 8rem;
-            align-items: center;
-            min-height: 80vh;
-        }
-        @media (min-width: 992px) { .hero { grid-template-columns: 1.2fr 0.8fr; } }
-        .hero > * { min-width: 0; }
+        /* header */
+        header { position: sticky; top: 0; z-index: 20; background: rgba(15,27,45,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(36,57,90,.6); }
+        .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 14px; }
+        .logo { font-weight: 800; font-size: clamp(16px, 4.6vw, 19px); color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+        .logo:hover { color: var(--text); }
+        .logo-mark { width: 26px; height: 26px; }
+        nav.main { display: flex; flex-wrap: wrap; gap: 4px 22px; order: 3; width: 100%; }
+        nav.main a { color: var(--soft); text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 0; }
+        nav.main a:hover { color: var(--text); }
+        nav.main a.vs { color: var(--coral); }
+        .bar .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+        @media (max-width: 360px) { .bar .btn { padding: 0 14px; font-size: 14px; } .logo-mark { display: none; } .logo { font-size: 15px; } }
+        @media (min-width: 900px) { nav.main { order: 0; width: auto; } }
+        @media (max-width: 899px) { header { position: static; } html { scroll-padding-top: 16px; } }
 
-        .eyebrow {
-            color: var(--accent-green);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-size: 0.875rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        h1 { font-size: 3rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; }
-        h1 span { color: var(--accent-green); }
-        @media (min-width: 768px) { h1 { font-size: 4.5rem; } }
-        
-        .subheadline { color: var(--text-muted); font-size: 1.125rem; line-height: 1.6; max-width: 500px; margin-bottom: 2rem; }
+        /* hero with network theme */
+        .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+        #net { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(15,27,45,.92) 0%, rgba(15,27,45,.7) 40%, rgba(15,27,45,0) 75%), linear-gradient(0deg, var(--navy) 0%, rgba(15,27,45,0) 30%); }
+        @media (max-width: 899px) { .hero::after { background: linear-gradient(0deg, rgba(15,27,45,.96) 35%, rgba(15,27,45,.55) 100%); } }
+        .hero-in { position: relative; z-index: 2; padding: 96px 0 104px; max-width: 640px; }
+        .hero h1 { font-size: clamp(42px, 6.4vw, 76px); line-height: 1; letter-spacing: -0.03em; font-weight: 800; }
+        .hero p.lead { margin-top: 26px; font-size: clamp(18px, 2vw, 21px); color: var(--soft); max-width: 34ch; line-height: 1.55; }
+        .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+        .hero .recruit { margin-top: 22px; font-size: 15px; color: var(--muted); }
+        .hero .recruit a { color: var(--soft); font-weight: 600; }
+        .net-legend { position: absolute; z-index: 2; right: 32px; bottom: 28px; font-size: 13px; color: var(--muted); display: none; align-items: center; gap: 16px; }
+        .net-legend span { display: inline-flex; align-items: center; gap: 6px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        @media (min-width: 900px) { .net-legend { display: flex; } }
 
-        /* --- BUTTONS (Provided CSS) --- */
-        .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .button-container { position: relative; }
-        .button-border {
-            padding: 3px; inset: 0; background: rgba(0,0,0,0.3); border-radius: inherit;
-            clip-path: path("M 90 0 C 121 0 126 5 126 33 C 126 61 121 66 90 66 L 33 66 C 5 66 0 61 0 33 C 0 5 5 0 33 0 Z");
-        }
-        .button {
-            justify-content: center; align-items: center; border: none; border-radius: 0.875em;
-            clip-path: path("M 90 0 C 115 0 120 5 120 30 C 120 55 115 60 90 60 L 30 60 C 5 60 0 55 0 30 C 0 5 5 0 30 0 Z");
-            position: relative; /* keeps the decorative .backdrop inside the button (it was making the page ~12,000px wide on phones) */
-            width: 120px; height: 60px; background: #111215; display: flex; flex-direction: column; color: #fff; overflow: hidden; font-weight: 600; font-size: 0.9rem;
-        }
-        .real-button { position: absolute; width: 120px; height: 60px; z-index: 5; border: none; cursor: pointer; opacity: 0; }
-        .backdrop { position: absolute; inset: -9900%; background: radial-gradient(circle at 50% 50%, #0000 0, #0000 20%, #111111aa 50%); background-size: 3px 3px; z-index: -1; }
-        .spin { position: absolute; inset: 0; z-index: -2; opacity: 0.5; overflow: hidden; transition: 0.3s; }
-        .real-button:hover ~ div .spin { opacity: 1; }
-        .spin-blur { filter: blur(2em); }
-        .spin-intense { inset: -0.125em; filter: blur(0.25em); border-radius: 0.75em; }
-        .spin-inside { inset: -2px; border-radius: inherit; filter: blur(2px); z-index: 0; }
-        .spin::before { content: ""; position: absolute; inset: -150%; animation: speen 8s cubic-bezier(0.56, 0.15, 0.28, 0.86) infinite, woah 4s infinite; animation-play-state: paused; }
-        .real-button:hover ~ div .spin::before { animation-play-state: running; }
-        .btn-main .spin-blur::before { background: linear-gradient(90deg, rgb(79, 255, 93) 30%, #0000 50%, rgb(57, 123, 255) 70%); }
-        .btn-main .spin-intense::before { background: linear-gradient(90deg, rgb(85, 255, 176) 20%, #0000 45% 55%, #59f 80%); }
-        .btn-main .spin-inside::before { background: linear-gradient(90deg, rgb(34, 231, 16) 30%, #0000 45% 55%, rgb(49, 255, 245) 70%); }
-        .btn-sec .spin-blur::before { background: linear-gradient(90deg, #f50 30%, #0000 50%, #05f 70%); }
-        .btn-sec .spin-intense::before { background: linear-gradient(90deg, #f95 20%, #0000 45% 55%, #59f 80%); }
-        .btn-sec .spin-inside::before { background: linear-gradient(90deg, #fc9 30%, #0000 45% 55%, #9cf 70%); }
-        @keyframes speen { 0% { rotate: 10deg; } 50% { rotate: 190deg; } to { rotate: 370deg; } }
-        @keyframes woah { 0%, to { scale: 1; } 50% { scale: 0.75; } }
+        /* client strip */
+        .clients { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 34px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+        .clients .lbl { font-size: 14px; color: var(--muted); }
+        .clients b { font-size: 18px; font-weight: 700; color: var(--soft); }
 
-        /* --- VISUALS & SOCIAL PROOF --- */
+        /* sections */
+        section.block { padding-block: 96px; }
+        section.block + section.block { padding-top: 0; }
+        @media (max-width: 767px) { section.block { padding-block: 72px; } section.block + section.block { padding-top: 0; } }
+        .head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 720px; }
+        h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.08; letter-spacing: -0.02em; font-weight: 800; }
+        .head p { color: var(--muted); font-size: 18px; }
 
-        .visual-container { position: relative; height: 100%; min-height: 260px; display: flex; align-items: center; justify-content: center; }
-        @media (min-width: 992px) { .visual-container { min-height: 400px; } }
-        .beam-svg { width: 100%; height: 100%; max-height: 400px; overflow: visible; }
-        .noodle-path { fill: none; stroke: #222; stroke-width: 2; }
-        .noodle-beam { fill: none; stroke: var(--accent-green); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 10 300; stroke-dashoffset: 310; animation: beamTravel 3s ease-in-out infinite; }
-        .noodle-beam:nth-child(2) { animation-delay: 0.5s; stroke: #397BFF; }
-        .noodle-beam:nth-child(3) { animation-delay: 1s; stroke: #f95; }
-        @keyframes beamTravel { to { stroke-dashoffset: -310; } }
-        .sonar-wave { fill: none; stroke: var(--accent-green); stroke-width: 1; opacity: 0; transform-origin: center; animation: sonarPulse 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
-        .sonar-wave.delay { animation-delay: 0.6s; }
-        @keyframes sonarPulse { 0% { transform: scale(0.5); opacity: 0; } 50% { opacity: 0.5; } 100% { transform: scale(2); opacity: 0; } }
-        .dec-dot { fill: var(--text-muted); opacity: 0.3; }
+        /* services: start / fix / run */
+        .stages { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 900px) { .stages { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+        .stage { background: var(--panel); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+        .stage h3 { font-size: 26px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+        .stage h3 .ic { color: var(--coral); font-size: 22px; }
+        .stage > p { color: var(--muted); margin: 6px 0 14px; }
+        .svc { border-top: 1px solid var(--line); padding: 18px 0; }
+        .svc-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+        .svc-top strong { font-size: 18px; }
+        .svc-top .price { color: var(--sky); font-weight: 700; white-space: nowrap; }
+        .svc p { color: var(--muted); font-size: 15px; line-height: 1.5; margin-top: 6px; }
+        .svc ul { list-style: none; margin-top: 10px; display: grid; gap: 4px; }
+        .svc li { font-size: 14px; color: var(--soft); display: flex; gap: 8px; align-items: baseline; }
+        .svc li .ic { color: var(--coral); transform: translateY(2px); }
+        .svc .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-size: 14px; color: var(--muted); }
+        .svc .meta a { color: var(--coral); font-weight: 700; text-decoration: none; padding: 8px 0; }
+        .svc .meta a:hover { text-decoration: underline; }
+        .note { margin-top: 20px; font-size: 15px; color: var(--muted); }
 
-        /* --- ABOUT SECTION --- */
-        .about-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; align-items: start; }
-        @media(min-width: 992px) { .about-grid { grid-template-columns: 1fr 1fr; } }
-        
-        .bio-text { color: #ddd; line-height: 1.8; margin-bottom: 2rem; font-size: 1.05rem; }
-        
-        .skills-list { list-style: none; margin-bottom: 2rem; }
-        .skills-list li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px; color: var(--text-muted); }
-        .skills-list li .iconify { color: var(--accent-green); }
+        /* results */
+        .results { border-bottom: 1px solid var(--line); }
+        .result { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 24px 0; border-top: 1px solid var(--line); }
+        @media (min-width: 768px) { .result { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 24px; } }
+        .result strong { font-size: 20px; }
+        .result span { font-size: 20px; color: var(--soft); line-height: 1.45; }
+        .result em { font-style: normal; color: var(--coral); font-weight: 700; }
 
-        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; }
-        .tech-tag {
-            background: rgba(255,255,255,0.05);
-            padding: 0.4rem 1rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border: 1px solid transparent;
-            transition: 0.3s;
-        }
-        .tech-tag:hover { border-color: var(--accent-green); color: #fff; background: rgba(197, 248, 42, 0.1); }
+        /* process */
+        .steps { list-style: none; display: grid; grid-template-columns: 1fr; gap: 16px; counter-reset: s; }
+        @media (min-width: 700px) { .steps { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (min-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+        .steps li { border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; counter-increment: s; }
+        .steps li::before { content: "Step " counter(s); display: block; color: var(--coral); font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+        .steps h3 { font-size: 19px; margin-bottom: 6px; }
+        .steps p { color: var(--muted); font-size: 15px; line-height: 1.55; }
 
-        .personal-interests { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #222; }
-        .interest-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
-        .interest-item .iconify { font-size: 2rem; color: #fff; }
+        /* builds */
+        .feature { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; background: var(--panel); border-radius: 22px; padding: 32px; margin-bottom: 20px; text-decoration: none; color: var(--text); border: 1px solid var(--edge); transition: border-color .2s; }
+        .feature:hover { border-color: var(--coral); color: var(--text); }
+        @media (min-width: 900px) { .feature { grid-template-columns: 1.1fr 1fr; padding: 44px; } }
+        .feature .tag { display: inline-block; font-size: 13px; font-weight: 700; color: var(--navy); background: var(--coral); border-radius: 999px; padding: 3px 10px; margin-bottom: 14px; }
+        .feature h3 { font-size: clamp(30px, 3.6vw, 40px); letter-spacing: -0.02em; line-height: 1.05; }
+        .feature p { color: var(--soft); margin-top: 12px; font-size: 18px; max-width: 44ch; }
+        .feature .go { margin-top: 20px; color: var(--coral); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+        .cardlist { list-style: none; display: grid; gap: 10px; }
+        .cardlist li { background: var(--navy); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 15px; color: var(--soft); display: flex; gap: 10px; align-items: baseline; }
+        .cardlist li .ic { color: var(--sky); transform: translateY(2px); }
+        .builds { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        @media (min-width: 640px) { .builds { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (min-width: 1100px) { .builds { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+        .build { border: 1px solid var(--edge); border-radius: var(--radius); padding: 22px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 8px; transition: border-color .2s, background .2s; }
+        a.build:hover { border-color: var(--sky); background: rgba(108,195,255,.05); color: var(--text); }
+        .build .kind { font-size: 13px; color: var(--sky); font-weight: 600; }
+        .build strong { font-size: 18px; }
+        .build p { color: var(--muted); font-size: 15px; line-height: 1.5; flex-grow: 1; }
+        .build .open { font-size: 14px; font-weight: 700; color: var(--sky); }
+        .build.soon .open { color: var(--muted); }
 
-        /* --- BOOKING/PRICING SECTION --- */
-        .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem; }
-        @media(min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); } }
-        
-        .pricing-card {
-            background: var(--card-bg);
-            border: 1px solid #222;
-            border-radius: 1.5rem;
-            padding: 2rem 1.5rem;
-            position: relative;
-            transition: 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-        .pricing-card:hover { border-color: var(--accent-green); transform: translateY(-5px); box-shadow: 0 10px 30px -10px rgba(197, 248, 42, 0.1); }
-        
-        @media (min-width: 768px) { .pricing-card { padding: 2.5rem; } }
-        .tier-name { color: var(--accent-green); font-weight: 700; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 1px; }
-        .price { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
-        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
-        .tier-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem; flex-grow: 1; }
-        
-        .pricing-features { list-style: none; margin-bottom: 2rem; }
-        .pricing-features li { margin-bottom: 0.8rem; color: #ccc; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
-        
-        .card-btn {
-            background: rgba(255,255,255,0.1); color: #fff; text-decoration: none; padding: 1rem; border-radius: 0.8rem; text-align: center; font-weight: 600; transition: 0.3s;
-        }
-        .card-btn:hover { background: var(--accent-green); color: #000; }
+        /* experience */
+        .xp { display: grid; grid-template-columns: 1fr; gap: 48px; }
+        @media (min-width: 900px) { .xp { grid-template-columns: minmax(0,1fr) minmax(0,2fr); } }
+        .facts { list-style: none; display: grid; gap: 14px; margin: 24px 0 28px; }
+        .facts li { display: flex; gap: 12px; color: var(--soft); line-height: 1.45; }
+        .facts li .ic { color: var(--coral); font-size: 20px; transform: translateY(2px); }
+        .facts small { display: block; color: var(--muted); font-size: 14px; }
+        .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .skills span { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--soft); }
+        .skills-h { font-size: 14px; color: var(--muted); margin-top: 22px; }
+        .jobs { list-style: none; }
+        .job { padding: 22px 0; border-top: 1px solid var(--line); }
+        .job:last-child { border-bottom: 1px solid var(--line); }
+        .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+        .job h3 { font-size: 19px; }
+        .job .co { color: var(--coral); font-weight: 600; }
+        .job time { color: var(--muted); font-size: 15px; }
+        .job p { color: var(--muted); margin-top: 8px; font-size: 16px; line-height: 1.55; }
+        .job p b { color: var(--soft); font-weight: 600; }
 
-        .services-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 2rem; }
-        @media(min-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media(min-width: 1100px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
-        .pricing-card.featured { border-color: var(--accent-green); }
-        .services-grid .tier-desc { flex-grow: 0; margin-bottom: 1.5rem; }
-        .services-grid .pricing-features { flex-grow: 1; }
-        .badge { display: inline-block; align-self: flex-start; margin-bottom: 0.75rem; background: var(--accent-green); color: #000; font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.6rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 0.05em; }
-        .price { font-size: 2.1rem; }
-        .meta-line { display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; padding-top: 1rem; border-top: 1px solid #222; }
-        .pricing-features li { align-items: flex-start; line-height: 1.45; }
-        .pricing-features li .iconify { color: var(--accent-green); margin-top: 0.2em; }
-        .note { color: var(--text-muted); font-size: 0.85rem; }
-
-        /* --- CLIENTS --- */
-        .clients { padding: 2rem 0 1rem; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; text-align: center; }
-        .clients-label { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem; display: block; }
-        .client-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2.5rem; list-style: none; padding-bottom: 1rem; }
-        .client-list li { font-size: 1.35rem; font-weight: 800; color: #d4d4d4; letter-spacing: -0.01em; }
-        .client-list li small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.02em; }
-
-        /* --- PROCESS --- */
-        .steps { display: grid; grid-template-columns: 1fr; gap: 1.5rem; list-style: none; counter-reset: step; }
-        @media(min-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-        @media(min-width: 1100px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-        .step { background: var(--card-bg); border: 1px solid #222; border-radius: 1.25rem; padding: 1.75rem; counter-increment: step; }
-        .step::before { content: "0" counter(step); display: block; color: var(--accent-green); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
-        .step h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
-        .step p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
-
-        /* --- INDUSTRIES --- */
-        .industry-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-        @media(min-width: 768px) { .industry-grid { grid-template-columns: repeat(3, 1fr); } }
-        .industry { border: 1px solid #222; border-radius: 1.25rem; padding: 1.75rem; background: rgba(255,255,255,0.02); }
-        .industry .iconify { font-size: 1.8rem; color: var(--accent-green); margin-bottom: 1rem; }
-        .industry h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-        .industry p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
-        .industry .proof { margin-top: 1rem; font-size: 0.85rem; color: #d4d4d4; }
-
-        /* --- FAQ --- */
+        /* faq */
         .faq { max-width: 820px; }
-        .faq details { border-bottom: 1px solid #222; }
-        .faq summary { cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; font-weight: 600; font-size: 1.05rem; position: relative; }
+        .faq details { border-top: 1px solid var(--line); }
+        .faq details:last-child { border-bottom: 1px solid var(--line); }
+        .faq summary { cursor: pointer; list-style: none; padding: 20px 40px 20px 0; font-weight: 600; font-size: 18px; position: relative; }
         .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after { content: "+"; position: absolute; right: 0.25rem; top: 1.05rem; color: var(--accent-green); font-size: 1.5rem; font-weight: 400; transition: transform 0.2s; }
+        .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 28px; font-weight: 400; color: var(--coral); transition: transform .2s; }
         .faq details[open] summary::after { transform: rotate(45deg); }
-        .faq details p { color: var(--text-muted); line-height: 1.7; padding: 0 0 1.25rem; }
+        .faq details p { color: var(--muted); padding: 0 0 20px; max-width: 70ch; }
 
-        /* --- HERO EXTRAS --- */
-        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-        .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; height: 60px; padding: 0 1.5rem; border-radius: 0.875rem; border: 1px solid #333; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
-        .btn-ghost:hover { border-color: var(--accent-green); color: var(--accent-green); }
-        .role-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
-        .role-tag { font-size: 0.8rem; font-weight: 600; padding: 0.35rem 0.8rem; border-radius: 50px; border: 1px solid #2a2a2a; color: #d4d4d4; }
-        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 0 0 3rem; list-style: none; }
-        @media(min-width: 900px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-        .stat { border: 1px solid #1f1f1f; border-radius: 1rem; padding: 1.25rem; background: rgba(255,255,255,0.02); }
-        .stat strong { display: block; font-size: 1.9rem; font-weight: 800; color: var(--accent-green); letter-spacing: -0.02em; }
-        .stat span { color: var(--text-muted); font-size: 0.88rem; line-height: 1.45; display: block; margin-top: 0.25rem; }
+        /* contact */
+        .contact { display: grid; grid-template-columns: 1fr; gap: 40px; background: var(--panel); border-radius: 24px; padding: 28px; }
+        @media (min-width: 900px) { .contact { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); padding: 48px; } }
+        .direct { list-style: none; display: grid; gap: 6px; margin-top: 24px; }
+        .direct a { display: inline-flex; align-items: center; gap: 10px; color: var(--soft); text-decoration: none; min-height: 44px; }
+        .direct a:hover { color: var(--text); }
+        .direct .ic { color: var(--coral); font-size: 20px; }
+        form { display: grid; gap: 16px; }
+        .two { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        @media (min-width: 600px) { .two { grid-template-columns: 1fr 1fr; } }
+        label { display: block; font-size: 14px; font-weight: 600; color: var(--soft); margin-bottom: 6px; }
+        input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--navy); border: 1px solid var(--edge); border-radius: 10px; padding: 13px 14px; }
+        input:focus, select:focus, textarea:focus { border-color: var(--sky); }
+        textarea { min-height: 130px; resize: vertical; }
+        .status { min-height: 1.5em; font-size: 15px; color: var(--sky); }
 
-        /* --- ABOUT EXTRAS --- */
-        .fact-list { list-style: none; display: grid; gap: 1rem; margin-top: 2rem; }
-        .fact-list li { display: flex; gap: 0.75rem; color: #d4d4d4; line-height: 1.5; }
-        .fact-list li .iconify { color: var(--accent-green); font-size: 1.2rem; margin-top: 0.1em; }
-        .fact-list small { display: block; color: var(--text-muted); font-size: 0.85rem; }
-        .skill-group { margin-bottom: 1.5rem; }
-        .skill-group h3 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 700; }
+        footer { padding-block: 48px 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--muted); font-size: 15px; }
+        footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+        footer a { color: var(--soft); text-decoration: none; }
+        footer a:hover { color: var(--text); }
 
-        /* --- EXPERIENCE --- */
-        .timeline { list-style: none; position: relative; max-width: 900px; }
-        .timeline::before { content: ""; position: absolute; left: 7px; top: 0.5rem; bottom: 0.5rem; width: 2px; background: #1f1f1f; }
-        .job { position: relative; padding: 0 0 2.5rem 2.5rem; }
-        .job::before { content: ""; position: absolute; left: 0; top: 0.4rem; width: 16px; height: 16px; border-radius: 50%; background: var(--bg-color); border: 2px solid var(--accent-green); }
-        .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 0.5rem; }
-        .job h3 { font-size: 1.2rem; }
-        .job .company { color: var(--accent-green); font-weight: 600; }
-        .job time { color: var(--text-muted); font-size: 0.9rem; white-space: nowrap; }
-        .job ul { list-style: none; display: grid; gap: 0.6rem; margin-top: 0.75rem; }
-        .job li { color: var(--text-muted); line-height: 1.6; padding-left: 1.1rem; position: relative; }
-        .job li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: #444; }
-        .job li b { color: #e5e5e5; font-weight: 600; }
-        .cv-cta { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
-
-        /* --- PROJECTS --- */
-        .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
-        .filter-btn { background: transparent; border: 1px solid #2a2a2a; color: #d4d4d4; padding: 0.55rem 1.1rem; border-radius: 50px; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s; min-height: 44px; }
-        .filter-btn:hover { border-color: #555; }
-        .filter-btn[aria-pressed="true"] { background: var(--accent-green); border-color: var(--accent-green); color: #000; }
-        .project-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-        @media(min-width: 700px) { .project-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media(min-width: 1100px) { .project-grid { grid-template-columns: repeat(3, 1fr); } }
-        .project { background: var(--card-bg); border: 1px solid #222; border-radius: 1.25rem; overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.3s, transform 0.3s; }
-        .project:hover { border-color: #3a3a3a; transform: translateY(-3px); }
-        .project[hidden] { display: none; }
-        .thumb { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; position: relative; }
-        .thumb .iconify { font-size: 3.2rem; color: rgba(255,255,255,0.92); }
-        .thumb-label { position: absolute; left: 1rem; bottom: 0.8rem; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.75); }
-        .status { position: absolute; top: 0.8rem; right: 0.8rem; font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 50px; background: rgba(0,0,0,0.55); color: #fff; display: inline-flex; align-items: center; gap: 0.35rem; }
-        .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green); }
-        .status.dev::before { background: #f5a524; }
-        .status.soon::before { background: #9CA3AF; }
-        .project-body { padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1; }
-        .project h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
-        .project .kind { color: var(--accent-green); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; }
-        .project p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; flex-grow: 1; }
-        .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
-        .chip { font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 50px; background: rgba(255,255,255,0.06); color: #bdbdbd; }
-        .project-link { color: var(--accent-green); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
-        .project-link:hover { text-decoration: underline; }
-        .project-link.muted { color: var(--text-muted); font-weight: 600; }
-        .builder-note { margin-top: 2rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; max-width: 760px; }
-
-        .contact-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.5rem; margin: -1.5rem 0 2rem; }
-        .contact-alt a { color: #d4d4d4; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
-        .contact-alt a:hover { color: var(--accent-green); }
-
-        /* --- CONTACT FORM --- */
-        .form-wrapper { background: var(--card-bg); padding: 1.5rem; border-radius: 1.5rem; border: 1px solid #222; max-width: 700px; margin: 0 auto; }
-        @media (min-width: 768px) { .form-wrapper { padding: 3rem; } }
-        .form-group { margin-bottom: 1.5rem; }
-        .form-label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.9rem; }
-        .form-input, .form-textarea {
-            width: 100%; background: #050505; border: 1px solid #333; padding: 1rem; border-radius: 0.5rem; color: #fff; font-family: inherit; font-size: 1rem; transition: 0.3s;
-        }
-        .form-input:focus, .form-textarea:focus { outline: none; border-color: var(--accent-green); }
-        .submit-btn {
-            background: var(--accent-green); color: #000; border: none; padding: 1rem 2rem; font-weight: 700; border-radius: 0.5rem; cursor: pointer; transition: 0.3s; width: 100%;
-        }
-        .submit-btn:hover { background: #fff; }
-
-        /* --- FOOTER --- */
-        footer { border-top: 1px solid #222; padding: 4rem 0 2rem; margin-top: 4rem; text-align: center; }
-        .footer-logo { margin-bottom: 2rem; display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.5rem; }
-        .social-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
-        .social-icon { font-size: 1.5rem; color: var(--text-muted); transition: 0.3s; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; }
-        .social-icon:hover { color: var(--accent-green); transform: translateY(-3px); }
-        .copyright { color: #8B8B8B; font-size: 0.8rem; }
-
-        /* --- ANIMATION UTILS --- */
-        .js .scroll-hidden { opacity: 0; transform: translateY(30px); filter: blur(5px); transition: all 0.8s ease-out; }
-        .js .scroll-hidden.scroll-visible { opacity: 1; transform: translateY(0); filter: blur(0); }
-        
-        /* Intro Stagger */
-        .animate-enter { animation: enterAnim 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-        .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; } .delay-4 { animation-delay: 0.4s; }
-        @keyframes enterAnim { 0% { opacity: 0; transform: translateY(20px); filter: blur(10px); } 100% { opacity: 1; transform: translateY(0); filter: blur(0); } }
-
-        /* --- ICON PLACEHOLDERS (no layout jump while icons load) --- */
-        .iconify { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; }
-
-        /* --- ACCESSIBILITY --- */
-        .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-            outline: 2px solid var(--accent-green); outline-offset: 3px; border-radius: 4px;
-        }
-        .real-button:focus-visible { opacity: 1; background: transparent; outline: 2px solid var(--accent-green); outline-offset: 2px; border-radius: 1rem; }
-        .real-button:focus-visible ~ div .spin { opacity: 1; }
-        .form-status { margin-top: 1rem; font-size: 0.95rem; min-height: 1.4em; }
-        .form-status.ok { color: var(--accent-green); }
-        .form-status.err { color: #FF8A8A; }
+        /* one reveal: the hero copy on load */
+        .js .rise { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+        .js .rise.d2 { animation-delay: .08s; } .js .rise.d3 { animation-delay: .16s; } .js .rise.d4 { animation-delay: .24s; }
+        @keyframes rise { to { opacity: 1; transform: none; } }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-            .js .scroll-hidden { opacity: 1; transform: none; filter: none; }
+            .js .rise { opacity: 1; transform: none; animation: none; }
+            .btn, .feature, .build { transition: none; }
         }
     </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 3 4c0 5 4 8 9 8Z"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7Z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+</svg>
 
-    <a class="announce" href="https://vibeschool.nowfel.dev">
-        <span class="announce-pill">New</span>
-        <span class="announce-long">Vibe School: the tech decisions behind your vibe-coded apps, in plain words.</span>
-        <span class="announce-short">Vibe School: tech decisions, in plain words.</span>
-        <span class="announce-go">Try it &rarr;</span>
-    </a>
+<a class="announce" href="https://vibeschool.nowfel.dev">
+    <strong>New: Vibe School.</strong> <span class="long">The tech decisions behind vibe-coded apps, in plain words.</span>
+    <span class="go">Try it</span>
+</a>
 
-    <div class="unicorn-bg-wrapper" aria-hidden="true">
-        <div data-us-project="dZWG49EzH9nKRfvQbwdN" style="width:100%; height: 100%"></div>
-    </div>
-
-    <div class="container">
-        <header>
-        <nav class="animate-enter delay-1" aria-label="Main">
-            <a href="#top" class="logo" aria-label="Nowfel Ibn Mizan, home">
-                <span class="logo-mark" aria-hidden="true">&#9679;</span>
-                Nowfel Ibn Mizan
-            </a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#services">Services</a>
-                <a href="#contact">Contact</a>
-                <a href="https://vibeschool.nowfel.dev" class="nav-new">Vibe School &nearr;</a>
-            </div>
-            <a href="/Nowfel-Ibn-Mizan-CV.pdf" download class="nav-cta">Download CV &darr;</a>
+<header>
+    <div class="wrap bar">
+        <a href="#top" class="logo" aria-label="Nowfel Ibn Mizan, back to top">
+            <svg class="logo-mark" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="6" fill="#FF7A59"/><circle cx="3" cy="5" r="2" fill="#6CC3FF"/><circle cx="23" cy="4" r="2" fill="#6CC3FF"/><circle cx="22" cy="23" r="2" fill="#6CC3FF"/><path d="M4.5 6 9 9.5M21.5 5.5 17 9M20.8 21.4 17 17" stroke="#6CC3FF" stroke-width="1.4"/></svg>
+            Nowfel Ibn Mizan
+        </a>
+        <nav class="main" aria-label="Main">
+            <a href="#services">Services</a>
+            <a href="#results">Results</a>
+            <a href="#builds">Builds</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+            <a href="https://vibeschool.nowfel.dev" class="vs">Vibe School</a>
         </nav>
-        </header>
+        <a class="btn btn-primary" href="https://calendly.com/nowfel" target="_blank" rel="noopener">Book a call</a>
+    </div>
+</header>
 
-        <main id="top">
-        <section class="hero">
-            <div class="hero-content">
-                <span class="eyebrow animate-enter delay-1">
-                    <span class="iconify" data-icon="uis:rocket"></span>
-                    Affiliate &amp; Partnerships Manager
-                </span>
-
-                <h1 class="animate-enter delay-2">
-                    I grow <span>affiliate programs</span> and build apps &amp; games.
-                </h1>
-
-                <p class="subheadline animate-enter delay-3">
-                    I'm Nowfel Ibn Mizan. For 6+ years I've recruited partners and scaled affiliate revenue for SaaS and eCommerce brands. I'm also a vibe-coder: I design and ship websites, apps and games with AI.
-                </p>
-
-                <div class="role-tags animate-enter delay-3">
-                    <span class="role-tag">Affiliate management</span>
-                    <span class="role-tag">Partner recruitment</span>
-                    <span class="role-tag">Lead generation</span>
-                    <span class="role-tag">Vibe-coding</span>
+<main id="top">
+    <section class="hero" aria-labelledby="hero-h">
+        <canvas id="net" aria-hidden="true"></canvas>
+        <div class="wrap">
+            <div class="hero-in">
+                <h1 id="hero-h" class="rise">I recruit the partners who sell your product.</h1>
+                <p class="lead rise d2">Creators, reviewers, comparison sites and newsletters, signed, onboarded and paid on results. Six years running affiliate programs for SaaS and eCommerce brands.</p>
+                <div class="hero-ctas rise d3">
+                    <a class="btn btn-primary" href="https://calendly.com/nowfel" target="_blank" rel="noopener">Book an intro call</a>
+                    <a class="btn btn-line" href="#services">See services and prices</a>
                 </div>
-
-                <div class="hero-actions animate-enter delay-4">
-                    <div class="cta-group">
-                        <div class="button-container btn-main">
-                            <button type="button" class="real-button" aria-label="See my work experience" onclick="document.getElementById('experience').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})"></button>
-                            <div class="button-border" aria-hidden="true">
-                                <div class="button">
-                                    My Work
-                                    <div class="backdrop"></div>
-                                    <div class="spin spin-blur"></div>
-                                    <div class="spin spin-intense"></div>
-                                    <div class="spin spin-inside"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="/Nowfel-Ibn-Mizan-CV.pdf" download class="btn-ghost"><span class="iconify" data-icon="uis:file-download-alt"></span> Download CV</a>
-                    <a href="#services" class="btn-ghost">Hire me as a consultant</a>
-                </div>
+                <p class="recruit rise d4">Hiring for an affiliate role? <a href="#experience">See my experience</a> or <a href="/Nowfel-Ibn-Mizan-CV.pdf" download>download my CV</a>.</p>
             </div>
+        </div>
+        <div class="net-legend" aria-hidden="true">
+            <span><i class="dot" style="background:#6CC3FF"></i>Partners</span>
+            <span><i class="dot" style="background:#FF7A59"></i>Sales flowing to your brand</span>
+        </div>
+    </section>
 
-            <div class="visual-container animate-enter delay-4">
-                <svg class="beam-svg" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-                    <circle cx="50" cy="50" r="2" class="dec-dot" />
-                    <circle cx="350" cy="350" r="2" class="dec-dot" />
-                    <circle cx="50" cy="350" r="2" class="dec-dot" />
-                    <circle cx="350" cy="50" r="2" class="dec-dot" />
-
-                    <path d="M 0 100 Q 150 100 250 200" class="noodle-path" />
-                    <path d="M 0 100 Q 150 100 250 200" class="noodle-beam" />
-
-                    <path d="M 0 300 Q 150 300 250 200" class="noodle-path" />
-                    <path d="M 0 300 Q 150 300 250 200" class="noodle-beam" />
-
-                    <path d="M 350 0 Q 350 100 250 200" class="noodle-path" />
-                    <path d="M 350 0 Q 350 100 250 200" class="noodle-beam" />
-
-                    <g transform="translate(250, 200)">
-                        <circle r="20" class="sonar-wave" />
-                        <circle r="20" class="sonar-wave delay" />
-                        <circle r="15" fill="#111" stroke="#C5F82A" stroke-width="2" />
-                        <circle r="5" fill="#C5F82A" />
-                    </g>
-                </svg>
-            </div>
-        </section>
-
-        <ul class="stats" aria-label="Career highlights">
-            <li class="stat"><strong>$658K</strong><span>Record annual affiliate revenue for Dux-Soup in 2023, with no paid ads</span></li>
-            <li class="stat"><strong>$0&rarr;$50K</strong><span>Monthly revenue grown for The Hair Diagram's program</span></li>
-            <li class="stat"><strong>2,100+</strong><span>Partners recruited and onboarded across platforms</span></li>
-            <li class="stat"><strong>$11.5K/mo</strong><span>Truely's global affiliate channel, built from scratch</span></li>
-        </ul>
-
-        <section class="clients" aria-labelledby="clients-label">
-            <span class="clients-label" id="clients-label">Affiliate programs I've managed</span>
-            <ul class="client-list">
-                <li>Truely</li>
-                <li>Dux-Soup</li>
-                <li>The Hair Diagram</li>
-                <li>Teabloom</li>
-                <li>REsimpli</li>
-                <li>iFax</li>
-                <li>FillHQ</li>
-            </ul>
-        </section>
-
-        <section id="about" class="section-padding scroll-hidden">
-            <h2 class="section-title">About <span>me</span></h2>
-            <div class="about-grid">
-                <div>
-                    <p class="bio-text">
-                        I'm a performance-driven marketer with over 6 years in affiliate and partnership marketing. I've run programs end to end for SaaS and eCommerce brands: finding and recruiting partners, building lead pipelines, protecting margins with smarter attribution, and turning affiliates into a reliable revenue channel.
-                    </p>
-                    <p class="bio-text">
-                        Outside the day job I build things. Using AI as my coding partner, I've designed and shipped a travel comparison site, a prayer-times app, a movie picker for friends and a handful of browser games. It makes me faster at the technical side of marketing too: tracking, landing pages and tools.
-                    </p>
-                    <ul class="fact-list">
-                        <li><span class="iconify" data-icon="uis:map-marker"></span><div>Based in Dhaka, Bangladesh</div></li>
-                        <li><span class="iconify" data-icon="uis:graduation-cap"></span><div>BBA, Marketing<small>North South University, Bangladesh · 2021</small></div></li>
-                        <li><span class="iconify" data-icon="uis:comment-alt-message"></span><div>Bengali (native), English (fluent, IELTS 7.5), Hindi (spoken)</div></li>
-                        <li><span class="iconify" data-icon="uis:briefcase"></span><div>Affiliate Partnerships Manager at Truely Travel eSIM<small>Since May 2025</small></div></li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="skill-group">
-                        <h3>Affiliate platforms</h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">Impact</span><span class="tech-tag">ShareASale</span><span class="tech-tag">Awin</span><span class="tech-tag">CJ</span><span class="tech-tag">FirstPromoter</span><span class="tech-tag">Affise</span><span class="tech-tag">UpPromote</span><span class="tech-tag">Refersion</span><span class="tech-tag">ClickBank</span><span class="tech-tag">TikTok Shop</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Marketing, CRM &amp; research</h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">HubSpot</span><span class="tech-tag">Salesforce</span><span class="tech-tag">Marketo</span><span class="tech-tag">Ahrefs</span><span class="tech-tag">SEMrush</span><span class="tech-tag">SalesHandy</span><span class="tech-tag">ClickUp</span><span class="tech-tag">Google Workspace</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Building &amp; AI</h3>
-                        <div class="tech-stack">
-                            <span class="tech-tag">Claude</span><span class="tech-tag">ChatGPT</span><span class="tech-tag">Gemini</span><span class="tech-tag">HTML / CSS / JS</span><span class="tech-tag">PWAs</span><span class="tech-tag">GitHub</span><span class="tech-tag">Vercel</span><span class="tech-tag">Netlify</span><span class="tech-tag">Canva</span><span class="tech-tag">Adobe Suite</span>
-                        </div>
-                    </div>
-
-                    <div class="personal-interests">
-                        <div class="interest-item"><span class="iconify" data-icon="uis:record-audio"></span><span>DJing</span></div>
-                        <div class="interest-item"><span class="iconify" data-icon="fluent:boxing-glove-24-filled"></span><span>Kickboxing</span></div>
-                        <div class="interest-item"><span class="iconify" data-icon="uis:plane-departure"></span><span>Traveling</span></div>
-                        <div class="interest-item"><span class="iconify" data-icon="mdi:gamepad-variant"></span><span>Gaming</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="section-padding scroll-hidden">
-            <h2 class="section-title">Work <span>experience</span></h2>
-            <p class="section-subtitle">The highlights. The full detail is in my CV.</p>
-            <ol class="timeline">
-                <li class="job">
-                    <div class="job-head"><h3>Affiliate Partnerships Manager <span class="company">· Truely Travel eSIM</span></h3><time>May 2025 – Present</time></div>
-                    <ul>
-                        <li><b>Built the global affiliate network from scratch to $11,500/month</b> by sourcing 5,000+ qualified leads, using Ahrefs and intent-based keyword mapping to find top comparison sites, then running personalised outreach.</li>
-                        <li><b>Designed and launched a custom first-click attribution model</b> on the tracking platform, protecting margins by stopping cannibalisation with paid ads and cutting coupon fraud.</li>
-                    </ul>
-                </li>
-                <li class="job">
-                    <div class="job-head"><h3>Assistant Head of Affiliate Management <span class="company">· MonsterClaw LLC</span></h3><time>Nov 2024 – Jul 2025</time></div>
-                    <ul>
-                        <li>Managed multiple affiliate programs for SaaS and eCommerce clients, focused on execution and partner growth.</li>
-                        <li>Improved team workflows and reviewed team performance; raised engagement and ROI by scaling programs and managing strategic assets.</li>
-                    </ul>
-                </li>
-                <li class="job">
-                    <div class="job-head"><h3>Affiliate Partnerships Manager, multiple clients <span class="company">· Dux-Soup, The Hair Diagram, Teabloom, iFax, FillHQ, REsimpli</span></h3><time>2022 – 2025</time></div>
-                    <ul>
-                        <li><b>Grew The Hair Diagram from $0 to $50,000/month</b> and drove <b>Dux-Soup's record year ($658,645 in 2023)</b> without paid ads.</li>
-                        <li><b>Recruited and onboarded 2,100+ partners</b> across UpPromote, TikTok Shop, ShareASale, FirstPromoter, Impact and more.</li>
-                        <li>Built content strategies for blogs, YouTube, Instagram Reels and TikTok, and ran partner newsletters, educational articles and webinars.</li>
-                    </ul>
-                </li>
-                <li class="job">
-                    <div class="job-head"><h3>Sr. Digital Marketing Executive <span class="company">· MonsterClaw LLC</span></h3><time>Jul 2020 – Oct 2024</time></div>
-                    <ul>
-                        <li>Led project planning and management for many clients, plus lead generation and partnership nurturing.</li>
-                    </ul>
-                </li>
-                <li class="job">
-                    <div class="job-head"><h3>Jr. Client Relations Executive <span class="company">· Forethought PR</span></h3><time>Apr 2019 – Jan 2020</time></div>
-                    <ul>
-                        <li>Supported client relations for major accounts including Samsung and BRAC, with daily, monthly and annual PR performance reports.</li>
-                    </ul>
-                </li>
-            </ol>
-            <a href="/Nowfel-Ibn-Mizan-CV.pdf" download class="card-btn cv-cta"><span class="iconify" data-icon="uis:file-download-alt"></span> Download full CV (PDF)</a>
-        </section>
-
-        <section id="projects" class="section-padding scroll-hidden">
-            <h2 class="section-title">Things I've <span>built</span></h2>
-            <p class="section-subtitle">Websites, apps and games I've designed and shipped as a vibe-coder, with AI writing the code and me directing, designing and testing.</p>
-
-            <div class="filters" role="group" aria-label="Filter projects">
-                <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Websites</button>
-                <button type="button" class="filter-btn" data-filter="app" aria-pressed="false">Apps</button>
-                <button type="button" class="filter-btn" data-filter="game" aria-pressed="false">Games</button>
-            </div>
-
-            <div class="project-grid">
-                <article class="project" data-kind="web">
-                    <div class="thumb" style="background:linear-gradient(135deg,#0f766e,#1e3a8a);"><span class="iconify" data-icon="uis:map-marker"></span><span class="thumb-label">creatour.co</span><span class="status">Live</span></div>
-                    <div class="project-body">
-                        <div class="kind">Website · Founder</div>
-                        <h3>Creatour</h3>
-                        <p>A travel site that lets you compare travel creators' itineraries side by side, so you can plan a trip from the creators you trust.</p>
-                        <div class="chips"><span class="chip">Travel</span><span class="chip">Comparison</span><span class="chip">Vercel</span></div>
-                        <a class="project-link" href="https://creatour.co" target="_blank" rel="noopener">Visit site &rarr;</a>
-                    </div>
-                </article>
-
-                <article class="project" data-kind="app">
-                    <div class="thumb" style="background:linear-gradient(135deg,#1e1b4b,#b45309);"><span class="iconify" data-icon="mdi:moon-waning-crescent"></span><span class="thumb-label">PWA</span><span class="status">Live</span></div>
-                    <div class="project-body">
-                        <div class="kind">App · Installable web app</div>
-                        <h3>Qamar by Nowfel</h3>
-                        <p>Prayer times with a live countdown, Qibla direction, a private prayer tracker with streaks, adhan alerts and illustrated story cards. Available in English, Bengali and Arabic.</p>
-                        <div class="chips"><span class="chip">PWA</span><span class="chip">3 languages</span><span class="chip">Offline-first</span></div>
-                        <a class="project-link" href="https://qamarbynowfel.netlify.app" target="_blank" rel="noopener">Open app &rarr;</a>
-                    </div>
-                </article>
-
-                <article class="project" data-kind="app">
-                    <div class="thumb" style="background:linear-gradient(135deg,#450a0a,#111);"><span class="iconify" data-icon="mdi:movie-open"></span><span class="thumb-label">Web app</span><span class="status">Live</span></div>
-                    <div class="project-body">
-                        <div class="kind">App · Movie night picker</div>
-                        <h3>Tonight's Nightmare</h3>
-                        <p>A horror movie night picker with 1,200+ films, IMDb and Rotten Tomatoes scores, gore and scare levels, a roulette wheel, trivia, and friend accounts whose ratings update live.</p>
-                        <div class="chips"><span class="chip">1,200+ films</span><span class="chip">Live ratings</span><span class="chip">Logins</span></div>
-                        <a class="project-link" href="https://tonightsnightmarebynowfel.netlify.app" target="_blank" rel="noopener">Open app &rarr;</a>
-                    </div>
-                </article>
-
-                <article class="project" data-kind="app">
-                    <div class="thumb" style="background:linear-gradient(135deg,#334155,#0f172a);"><span class="iconify" data-icon="uis:file-alt"></span><span class="thumb-label">Web app</span><span class="status soon">Coming soon</span></div>
-                    <div class="project-body">
-                        <div class="kind">App · Career tool</div>
-                        <h3>Nowfel's CV Maker</h3>
-                        <p>A CV builder with drag-and-drop layouts, LinkedIn PDF import, cover letters, ATS export, and an AI scanner that compares your CV with a job ad and finds skill gaps.</p>
-                        <div class="chips"><span class="chip">AI</span><span class="chip">PDF import</span><span class="chip">Job matching</span></div>
-                        <span class="project-link muted">Public release coming soon</span>
-                    </div>
-                </article>
-
-                <article class="project" data-kind="game">
-                    <div class="thumb" style="background:linear-gradient(135deg,#be185d,#f59e0b);"><span class="iconify" data-icon="mdi:cat"></span><span class="thumb-label">Browser game</span><span class="status">Live</span></div>
-                    <div class="project-body">
-                        <div class="kind">Game · Virtual pet</div>
-                        <h3>Neko Pocket</h3>
-                        <p>A Tamagotchi-style pet cat game. Raise a kitten, decorate an isometric room, earn coins in mini-games, and keep your cat happy, or it might run away.</p>
-                        <div class="chips"><span class="chip">Pixel art</span><span class="chip">Mini-games</span><span class="chip">PWA</span></div>
-                        <a class="project-link" href="https://nekopocketbynowfel.netlify.app/" target="_blank" rel="noopener">Play now &rarr;</a>
-                    </div>
-                </article>
-
-            </div>
-            <p class="builder-note">Everything here was built with AI as my coding partner, including this website. I bring product thinking, design direction and a lot of testing.</p>
-        </section>
-
-        <section id="services" class="section-padding scroll-hidden">
-            <h2 class="section-title">Services <span>&amp; Pricing</span></h2>
-            <p class="section-subtitle">Need help with an affiliate program? I take on consulting projects. Clear scope, clear price, and you work with me directly.</p>
-
-            <div class="services-grid">
-                <article class="pricing-card featured">
-                    <span class="badge">Most popular</span>
-                    <h3 class="tier-name">Program Management</h3>
-                    <div class="price">From €2,800 <span>/ month</span></div>
-                    <p class="tier-desc">I run your affiliate program day to day as your dedicated affiliate manager.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Partner recruitment and personal outreach</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Onboarding, activation and regular partner contact</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Offer, commission and creative updates</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> KPI tracking and data-driven optimisation</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Biweekly or monthly performance reports</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> Ongoing monthly retainer</div>
-                    <a href="#contact" class="card-btn" data-package="Program Management" style="background:var(--accent-green); color:#000;">Start Management</a>
-                </article>
-                <article class="pricing-card">
-                    
-                    <h3 class="tier-name">Program Audit</h3>
-                    <div class="price">€2,600</div>
-                    <p class="tier-desc">A full review of an existing program, with a clear plan for what to fix first.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Commission structure and payout review</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Partner-by-partner performance analysis</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> KPI benchmarks against industry norms</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Tracking, attribution and platform check</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Written report and prioritised action plan</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> Delivered in about 2 weeks</div>
-                    <a href="#contact" class="card-btn" data-package="Program Audit">Book an Audit</a>
-                </article>
-                <article class="pricing-card">
-                    
-                    <h3 class="tier-name">Setup &amp; Launch</h3>
-                    <div class="price">€2,750</div>
-                    <p class="tier-desc">Everything needed to launch a new affiliate program the right way.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Program strategy, offer and commission plan</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Platform setup (Impact, ShareASale, UpPromote and others)</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Marketplace profile and affiliate creative brief</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Affiliate agreement and terms templates</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Recruitment plan and launch support</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> Launch in about 3–4 weeks</div>
-                    <a href="#contact" class="card-btn" data-package="Setup & Launch">Launch a Program</a>
-                </article>
-                <article class="pricing-card">
-                    
-                    <h3 class="tier-name">Recruitment Strategy</h3>
-                    <div class="price">€3,000</div>
-                    <p class="tier-desc">A focused push to find and sign the right partners for your brand.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Ideal partner profile by channel</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Researched prospect list with contacts</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Outreach sequences and messaging</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Partner pitch deck and onboarding flow</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Handover playbook for your team</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> About 4 weeks</div>
-                    <a href="#contact" class="card-btn" data-package="Recruitment Strategy">Plan Recruitment</a>
-                </article>
-                <article class="pricing-card">
-                    
-                    <h3 class="tier-name">Influencer Partnerships</h3>
-                    <div class="price">€2,500</div>
-                    <p class="tier-desc">Matching your brand with creators whose audience fits your customers.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Creator research, vetting and outreach</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Campaign brief, goals and key messages</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Deal and contract negotiation</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Content review before it goes live</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Reach, engagement and conversion report</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> One campaign, about 6 weeks</div>
-                    <a href="#contact" class="card-btn" data-package="Influencer Partnerships">Start a Campaign</a>
-                </article>
-                <article class="pricing-card">
-                    
-                    <h3 class="tier-name">Retention Audit</h3>
-                    <div class="price">€2,300</div>
-                    <p class="tier-desc">More revenue from customers you already have.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Abandoned checkout and lead recovery review</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Upsell and cross-sell opportunities</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Lifecycle email and automation check</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Customer segmentation recommendations</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Tailored retention plan</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> Delivered in about 2 weeks</div>
-                    <a href="#contact" class="card-btn" data-package="Retention Audit">Book a Retention Audit</a>
-                </article>
-                <article class="pricing-card">
-                    
-                    <h3 class="tier-name">Strategy Consultation</h3>
-                    <div class="price">€250 <span>/ hour</span></div>
-                    <p class="tier-desc">One focused session on your program, your numbers and your next steps.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Program or idea review before the call</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Live strategy session</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Written summary of actions after the call</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> 60-minute video call</div>
-                    <a href="#contact" class="card-btn" data-package="Consultation">Book a Session</a>
-                </article>
-                <article class="pricing-card">
-                    
-                    <h3 class="tier-name">Affiliate Manager Training</h3>
-                    <div class="price">Custom</div>
-                    <p class="tier-desc">Training for your in-house team, from first program to advanced optimisation.</p>
-                    <ul class="pricing-features">
-                        <li><span class="iconify" data-icon="uis:check"></span> Beginner, intermediate and advanced levels</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Recruitment, outreach and partner management</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Tracking, reporting and fraud prevention</li>
-                        <li><span class="iconify" data-icon="uis:check"></span> Built around your program and tools</li>
-                    </ul>
-                    <div class="meta-line"><span class="iconify" data-icon="uis:clock"></span> Format and length tailored to your team</div>
-                    <a href="#contact" class="card-btn" data-package="Training">Get a Quote</a>
-                </article>
-            </div>
-            <p class="note">Prices in EUR, excluding VAT where applicable. Larger programs or multiple brands: <a href="#contact" style="color:var(--accent-green);">ask for a custom quote</a>.</p>
-        </section>
-
-        <section id="process" class="section-padding scroll-hidden">
-            <h2 class="section-title">How it <span>works</span></h2>
-            <p class="section-subtitle">The same four steps whether you are launching a new program or fixing an old one.</p>
-            <ol class="steps">
-                <li class="step"><h3>Intro call</h3><p>We talk through your product, margins, current program and goals, and decide which service fits.</p></li>
-                <li class="step"><h3>Audit &amp; plan</h3><p>I review your setup, competitors and partner landscape, then share a written plan with priorities and targets.</p></li>
-                <li class="step"><h3>Build &amp; recruit</h3><p>Platform, offer, creatives and terms get set up, and partner outreach starts.</p></li>
-                <li class="step"><h3>Optimise &amp; report</h3><p>Regular reports, clear next steps, and steady work on the partners and offers that drive revenue.</p></li>
-            </ol>
-        </section>
-
-        <section id="industries" class="section-padding scroll-hidden">
-            <h2 class="section-title">Industries I <span>know</span></h2>
-            <p class="section-subtitle">Hands-on experience running programs in these markets.</p>
-            <div class="industry-grid">
-                <div class="industry"><span class="iconify" data-icon="uis:window-grid"></span><h3>SaaS</h3><p>Recurring commissions, trial-to-paid tracking, and partners like reviewers, consultants and integration partners.</p><p class="proof">Dux-Soup · REsimpli · iFax</p></div>
-                <div class="industry"><span class="iconify" data-icon="uis:shopping-cart"></span><h3>eCommerce &amp; DTC</h3><p>Content creators, coupon and deal sites, and influencer partnerships for product brands.</p><p class="proof">Teabloom · The Hair Diagram</p></div>
-                <div class="industry"><span class="iconify" data-icon="uis:plane-departure"></span><h3>Travel tech</h3><p>Travel bloggers, comparison sites and creator partnerships for travel products and eSIMs.</p><p class="proof">Truely</p></div>
-            </div>
-        </section>
-
-        <section id="faq" class="section-padding scroll-hidden">
-            <h2 class="section-title">Common <span>questions</span></h2>
-            <div class="faq">
-                <details><summary>Which affiliate platforms do you work with?</summary><p>Impact, ShareASale, CJ, UpPromote, Refersion, FirstPromoter, Affise and ClickBank, among others. If you have not chosen one yet, I will recommend the best fit for your budget and model.</p></details>
-                <details><summary>Do I need an existing affiliate program?</summary><p>No. Setup &amp; Launch builds one from scratch. If you already have a program, start with the Program Audit or go straight to Program Management.</p></details>
-                <details><summary>Who will I actually work with?</summary><p>Me, directly. I handle strategy, outreach and reporting myself, so you always know who is responsible for your program.</p></details>
-                <details><summary>How soon will I see results?</summary><p>New partners usually join in the first weeks of outreach. Steady affiliate revenue normally takes a few months to build, depending on your offer, commission and market.</p></details>
-                <details><summary>How do reports work?</summary><p>You get a biweekly or monthly report covering clicks, conversions, revenue, top partners and the next actions, plus a call to go through it.</p></details>
-                <details><summary>How do I pay?</summary><p>Prices are in EUR. One-off projects are invoiced before work starts; management is invoiced monthly.</p></details>
-            </div>
-        </section>
-
-        <section id="contact" class="section-padding scroll-hidden">
-            <h2 class="section-title" style="text-align:center;">Let's <span>Talk</span></h2>
-            <p class="section-subtitle" style="text-align:center; margin-left:auto; margin-right:auto;">Hiring for an affiliate or partnerships role, or need help with your program? Send a message or reach me directly.</p>
-            <div class="contact-alt">
-                <a href="mailto:nowfelibnmizan@gmail.com"><span class="iconify" data-icon="uis:envelope"></span> nowfelibnmizan@gmail.com</a>
-                <a href="https://www.linkedin.com/in/nowfelibnmizan" target="_blank" rel="noopener"><span class="iconify" data-icon="uis:linkedin"></span> LinkedIn</a>
-                <a href="/Nowfel-Ibn-Mizan-CV.pdf" download><span class="iconify" data-icon="uis:file-download-alt"></span> Download CV</a>
-            </div>
-            <div class="form-wrapper">
-                <form id="contact-form" action="mailto:nowfelibnmizan@gmail.com" method="POST" data-endpoint="">
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="f-name">Name</label>
-                        <input type="text" id="f-name" name="name" autocomplete="name" class="form-input" placeholder="John Doe" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label class="form-label" for="f-email">Email</label>
-                        <input type="email" id="f-email" name="email" autocomplete="email" class="form-input" placeholder="john@example.com" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="f-package">Interested In</label>
-                        <select id="f-package" name="package" class="form-input">
-                            <option value="Program Management">Program Management (from €2,800/mo)</option>
-                            <option value="Program Audit">Program Audit (€2,600)</option>
-                            <option value="Setup &amp; Launch">Setup &amp; Launch (€2,750)</option>
-                            <option value="Recruitment Strategy">Recruitment Strategy (€3,000)</option>
-                            <option value="Influencer Partnerships">Influencer Partnerships (€2,500)</option>
-                            <option value="Retention Audit">Retention Audit (€2,300)</option>
-                            <option value="Consultation">Strategy Consultation (€250/hr)</option>
-                            <option value="Training">Affiliate Manager Training (custom)</option>
-                            <option value="Job opportunity">Job opportunity / recruiting</option>
-                            <option value="Other">General inquiry</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="f-message">Message</label>
-                        <textarea id="f-message" name="message" class="form-textarea" rows="4" placeholder="Tell me about the role or your program..."></textarea>
-                    </div>
-
-                    <button type="submit" class="submit-btn">Send Message</button>
-                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-                </form>
-            </div>
-        </section>
-        
-        </main>
-
-        <footer class="scroll-hidden">
-            <div class="footer-logo">
-                <span style="color:var(--accent-green)" aria-hidden="true">&#9679;</span> Nowfel Ibn Mizan
-            </div>
-            
-            <div class="social-links">
-                <a href="https://www.facebook.com/Nowfel" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook">
-                    <span class="iconify" data-icon="uis:facebook"></span>
-                </a>
-                <a href="https://www.linkedin.com/in/nowfelibnmizan" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
-                    <span class="iconify" data-icon="uis:linkedin"></span>
-                </a>
-                <a href="mailto:nowfelibnmizan@gmail.com" class="social-icon" title="Email" aria-label="Email">
-                    <span class="iconify" data-icon="uis:envelope"></span>
-                </a>
-                <a href="https://wa.me/8801622327655" target="_blank" rel="noopener" class="social-icon" title="WhatsApp" aria-label="WhatsApp">
-                    <span class="iconify" data-icon="uis:whatsapp"></span>
-                </a>
-            </div>
-            
-            <p class="copyright">&copy; <span id="year">2025</span> Nowfel Ibn Mizan. All rights reserved.</p>
-        </footer>
-
+    <div class="wrap clients" aria-label="Brands whose affiliate programs I have run">
+        <span class="lbl">Programs I've run</span>
+        <b>Truely</b><b>Dux-Soup</b><b>The Hair Diagram</b><b>Teabloom</b><b>REsimpli</b><b>iFax</b><b>FillHQ</b>
     </div>
 
-    <script>
-        // Animated background: load only after the page is ready, and skip it for reduced-motion or data-saver users
-        (function () {
-            var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var saveData = navigator.connection && navigator.connection.saveData;
-            if (reduce || saveData || window.UnicornStudio) return;
-            function loadUnicorn() {
-                window.UnicornStudio = { isInitialized: false };
-                var i = document.createElement('script');
-                i.src = 'https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.5.2/dist/unicornStudio.umd.js';
-                i.async = true;
-                i.onload = function () { if (!UnicornStudio.isInitialized) { UnicornStudio.init(); UnicornStudio.isInitialized = true; } };
-                document.body.appendChild(i);
+    <section class="block wrap" id="services" aria-labelledby="svc-h">
+        <div class="head">
+            <h2 id="svc-h">Where is your program today?</h2>
+            <p>Pick the column that fits. Fixed scope, fixed price in EUR, and you work with me directly.</p>
+        </div>
+        <div class="stages">
+            <div class="stage">
+                <h3><svg class="ic" aria-hidden="true"><use href="#i-seed"/></svg>Start</h3>
+                <p>No program yet, or starting over.</p>
+                <div class="svc">
+                    <div class="svc-top"><strong>Setup &amp; launch</strong><span class="price">€2,750</span></div>
+                    <ul>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Offer, commission plan and terms</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Platform setup: Impact, ShareASale, UpPromote and others</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Creative brief and recruitment plan</li>
+                    </ul>
+                    <div class="meta"><span>About 3–4 weeks</span><a href="#contact" data-package="Setup &amp; Launch">Ask about this</a></div>
+                </div>
+                <div class="svc">
+                    <div class="svc-top"><strong>Recruitment sprint</strong><span class="price">€3,000</span></div>
+                    <ul>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Ideal partner profile by channel</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Researched prospect list with contacts</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Outreach sequences and onboarding flow</li>
+                    </ul>
+                    <div class="meta"><span>About 4 weeks</span><a href="#contact" data-package="Recruitment Strategy">Ask about this</a></div>
+                </div>
+            </div>
+            <div class="stage">
+                <h3><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>Fix</h3>
+                <p>A program that exists but underperforms.</p>
+                <div class="svc">
+                    <div class="svc-top"><strong>Program audit</strong><span class="price">€2,600</span></div>
+                    <ul>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Commissions and partner-by-partner results</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tracking and attribution check</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Written report with a prioritised fix list</li>
+                    </ul>
+                    <div class="meta"><span>About 2 weeks</span><a href="#contact" data-package="Program Audit">Ask about this</a></div>
+                </div>
+                <div class="svc">
+                    <div class="svc-top"><strong>Retention audit</strong><span class="price">€2,300</span></div>
+                    <p>Checkout recovery, upsells, lifecycle email and segmentation, with a retention plan.</p>
+                    <div class="meta"><span>About 2 weeks</span><a href="#contact" data-package="Retention Audit">Ask about this</a></div>
+                </div>
+                <div class="svc">
+                    <div class="svc-top"><strong>Strategy call</strong><span class="price">€250</span></div>
+                    <p>One hour on your program and numbers, with a written action list after.</p>
+                    <div class="meta"><span>60 minutes</span><a href="#contact" data-package="Consultation">Ask about this</a></div>
+                </div>
+            </div>
+            <div class="stage">
+                <h3><svg class="ic" aria-hidden="true"><use href="#i-loop"/></svg>Run</h3>
+                <p>You want it handled, month after month.</p>
+                <div class="svc">
+                    <div class="svc-top"><strong>Program management</strong><span class="price">from €2,800/mo</span></div>
+                    <ul>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Recruitment, onboarding and partner contact</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Offer and commission optimisation</li>
+                        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Reports every two weeks or monthly</li>
+                    </ul>
+                    <div class="meta"><span>Monthly</span><a href="#contact" data-package="Program Management">Ask about this</a></div>
+                </div>
+                <div class="svc">
+                    <div class="svc-top"><strong>Influencer partnerships</strong><span class="price">€2,500</span></div>
+                    <p>One creator campaign: vetting, outreach, deals, content review and a results report.</p>
+                    <div class="meta"><span>About 6 weeks</span><a href="#contact" data-package="Influencer Partnerships">Ask about this</a></div>
+                </div>
+                <div class="svc">
+                    <div class="svc-top"><strong>Team training</strong><span class="price">Quote</span></div>
+                    <p>Training for your in-house affiliate managers, beginner to advanced.</p>
+                    <div class="meta"><span>Tailored</span><a href="#contact" data-package="Training">Ask about this</a></div>
+                </div>
+            </div>
+        </div>
+        <p class="note">Prices exclude VAT where it applies. Several brands or a bigger scope? <a href="#contact">Ask for a custom quote</a>.</p>
+    </section>
+
+    <section class="block wrap" id="results" aria-labelledby="res-h">
+        <div class="head"><h2 id="res-h">What partners have earned my clients</h2></div>
+        <div class="results">
+            <div class="result"><strong>Dux-Soup</strong><span><em>$658,645</em> in affiliate revenue in 2023, a record year, with no paid ads</span></div>
+            <div class="result"><strong>The Hair Diagram</strong><span>From $0 to <em>$50,000 a month</em> in program revenue</span></div>
+            <div class="result"><strong>Truely Travel eSIM</strong><span>A global affiliate channel built from scratch to <em>$11,500 a month</em></span></div>
+            <div class="result"><strong>All programs</strong><span><em>2,100+ partners</em> recruited and onboarded</span></div>
+        </div>
+    </section>
+
+    <section class="block wrap" id="process" aria-labelledby="proc-h">
+        <div class="head"><h2 id="proc-h">How we'd work together</h2></div>
+        <ol class="steps">
+            <li><h3>Intro call</h3><p>Your product, margins, current program and goals. We pick the service that fits.</p></li>
+            <li><h3>Audit and plan</h3><p>I review your setup, competitors and partner landscape, then share a written plan.</p></li>
+            <li><h3>Build and recruit</h3><p>Platform, offer, creatives and terms get set up, and outreach starts.</p></li>
+            <li><h3>Optimise and report</h3><p>Regular reports and steady work on the partners and offers that drive revenue.</p></li>
+        </ol>
+    </section>
+
+    <section class="block wrap" id="builds" aria-labelledby="b-h">
+        <div class="head">
+            <h2 id="b-h">I also build apps and games</h2>
+            <p>With AI as my coding partner. It keeps me fast at the technical side of marketing: tracking, landing pages and tools.</p>
+        </div>
+        <a class="feature" href="https://vibeschool.nowfel.dev">
+            <div>
+                <span class="tag">New</span>
+                <h3>Vibe School</h3>
+                <p>For people who build with AI but never learned to code. See why engineers pick one tool over another before your AI picks for you.</p>
+                <span class="go">Open Vibe School <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></span>
+            </div>
+            <ul class="cardlist">
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Decision cards for common tech choices</li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>"It broke" fix guides and AI warning signs</li>
+                <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A launch checklist and free-plan limits</li>
+            </ul>
+        </a>
+        <div class="builds">
+            <a class="build" href="https://creatour.co" target="_blank" rel="noopener"><span class="kind">Website</span><strong>Creatour</strong><p>Compare travel creators' itineraries side by side and plan a trip from them.</p><span class="open">Visit site</span></a>
+            <a class="build" href="https://qamarbynowfel.netlify.app" target="_blank" rel="noopener"><span class="kind">App</span><strong>Qamar</strong><p>Prayer times, Qibla direction and a prayer tracker, in English, Bengali and Arabic.</p><span class="open">Open app</span></a>
+            <a class="build" href="https://tonightsnightmarebynowfel.netlify.app" target="_blank" rel="noopener"><span class="kind">App</span><strong>Tonight's Nightmare</strong><p>A horror movie night picker with 1,200+ films, ratings, a roulette wheel and trivia.</p><span class="open">Open app</span></a>
+            <a class="build" href="https://nekopocketbynowfel.netlify.app/" target="_blank" rel="noopener"><span class="kind">Game</span><strong>Neko Pocket</strong><p>A virtual pet cat. Raise a kitten, decorate its room and play mini-games.</p><span class="open">Play now</span></a>
+            <div class="build soon"><span class="kind">App</span><strong>CV Maker</strong><p>A CV builder with LinkedIn import, cover letters and an AI skill-gap scanner.</p><span class="open">Coming soon</span></div>
+        </div>
+    </section>
+
+    <section class="block wrap" id="experience" aria-labelledby="xp-h">
+        <div class="xp">
+            <div>
+                <h2 id="xp-h">Experience</h2>
+                <ul class="facts">
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg><div>Affiliate Partnerships Manager, Truely Travel eSIM<small>Since May 2025</small></div></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><div>Based in Dhaka, Bangladesh</div></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><div>BBA, Marketing<small>North South University, 2021</small></div></li>
+                    <li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div>Bengali (native), English (IELTS 7.5), Hindi (spoken)</div></li>
+                </ul>
+                <a class="btn btn-quiet" href="/Nowfel-Ibn-Mizan-CV.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Download CV (PDF)</a>
+                <p class="skills-h">Affiliate platforms</p>
+                <div class="skills"><span>Impact</span><span>ShareASale</span><span>Awin</span><span>CJ</span><span>FirstPromoter</span><span>Affise</span><span>UpPromote</span><span>Refersion</span><span>ClickBank</span><span>TikTok Shop</span></div>
+                <p class="skills-h">Marketing and research</p>
+                <div class="skills"><span>HubSpot</span><span>Salesforce</span><span>Marketo</span><span>Ahrefs</span><span>SEMrush</span><span>SalesHandy</span><span>ClickUp</span></div>
+            </div>
+            <ol class="jobs">
+                <li class="job"><div class="job-top"><h3>Affiliate Partnerships Manager <span class="co">Truely Travel eSIM</span></h3><time>May 2025 – now</time></div>
+                    <p><b>Built the global affiliate network from zero to $11,500 a month</b>, sourcing 5,000+ qualified leads with Ahrefs and intent-based keyword mapping. <b>Designed a first-click attribution model</b> that stopped paid-ad cannibalisation and cut coupon fraud.</p></li>
+                <li class="job"><div class="job-top"><h3>Assistant Head of Affiliate Management <span class="co">MonsterClaw LLC</span></h3><time>Nov 2024 – Jul 2025</time></div>
+                    <p>Managed affiliate programs for SaaS and eCommerce clients, improved team workflows and reviewed team performance.</p></li>
+                <li class="job"><div class="job-top"><h3>Affiliate Partnerships Manager, multiple clients <span class="co">Dux-Soup, The Hair Diagram, Teabloom, iFax, FillHQ, REsimpli</span></h3><time>2022 – 2025</time></div>
+                    <p><b>Grew The Hair Diagram from $0 to $50,000 a month</b> and drove <b>Dux-Soup's record year</b> without paid ads. <b>Recruited 2,100+ partners</b> across UpPromote, TikTok Shop, ShareASale, FirstPromoter and Impact.</p></li>
+                <li class="job"><div class="job-top"><h3>Sr. Digital Marketing Executive <span class="co">MonsterClaw LLC</span></h3><time>Jul 2020 – Oct 2024</time></div>
+                    <p>Led project planning for many clients, plus lead generation and partnership nurturing.</p></li>
+                <li class="job"><div class="job-top"><h3>Jr. Client Relations Executive <span class="co">Forethought PR</span></h3><time>Apr 2019 – Jan 2020</time></div>
+                    <p>Client relations for accounts including Samsung and BRAC, with daily, monthly and annual PR reports.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="block wrap" id="faq" aria-labelledby="faq-h">
+        <div class="head"><h2 id="faq-h">Common questions</h2></div>
+        <div class="faq">
+            <details><summary>Which affiliate platforms do you work with?</summary><p>Impact, ShareASale, Awin, CJ, UpPromote, Refersion, FirstPromoter, Affise and ClickBank, among others. If you haven't picked one, I'll recommend one that fits your budget and model.</p></details>
+            <details><summary>Do I need an existing program?</summary><p>No. Setup &amp; launch builds one from scratch. If you already have one, start with the program audit or go straight to management.</p></details>
+            <details><summary>Who will I actually work with?</summary><p>Me. I handle strategy, outreach and reporting myself, so you always know who is responsible for your program.</p></details>
+            <details><summary>How soon will I see results?</summary><p>New partners usually join in the first weeks of outreach. Steady affiliate revenue normally takes a few months, depending on your offer, commission and market.</p></details>
+            <details><summary>How do I pay?</summary><p>Prices are in EUR. One-off projects are invoiced before work starts, and management is invoiced monthly.</p></details>
+        </div>
+    </section>
+
+    <section class="block wrap" id="contact" aria-labelledby="c-h">
+        <div class="contact">
+            <div>
+                <h2 id="c-h">Let's map out your partner network</h2>
+                <p style="color:var(--muted);margin-top:14px;font-size:18px">Tell me about your program, or the role you're hiring for.</p>
+                <ul class="direct">
+                    <li><a href="https://calendly.com/nowfel" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>Book an intro call</a></li>
+                    <li><a href="mailto:nowfelibnmizan@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>nowfelibnmizan@gmail.com</a></li>
+                    <li><a href="https://www.linkedin.com/in/nowfelibnmizan" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a></li>
+                    <li><a href="/Nowfel-Ibn-Mizan-CV.pdf" download><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Download CV</a></li>
+                </ul>
+            </div>
+            <form id="contact-form" data-endpoint="" novalidate>
+                <div class="two">
+                    <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+                    <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+                </div>
+                <div><label for="f-package">What is this about?</label>
+                    <select id="f-package" name="package">
+                        <option value="Program Management">Program management (from €2,800/mo)</option>
+                        <option value="Program Audit">Program audit (€2,600)</option>
+                        <option value="Setup &amp; Launch">Setup &amp; launch (€2,750)</option>
+                        <option value="Recruitment Strategy">Recruitment sprint (€3,000)</option>
+                        <option value="Influencer Partnerships">Influencer partnerships (€2,500)</option>
+                        <option value="Retention Audit">Retention audit (€2,300)</option>
+                        <option value="Consultation">Strategy call (€250)</option>
+                        <option value="Training">Team training (quote)</option>
+                        <option value="Job opportunity">A job opportunity</option>
+                        <option value="Other">Something else</option>
+                    </select>
+                </div>
+                <div><label for="f-message">Message</label><textarea id="f-message" name="message" required></textarea></div>
+                <div><button class="btn btn-primary" type="submit">Send message</button></div>
+                <p class="status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="wrap">
+    <span>&copy; <span id="year">2026</span> Nowfel Ibn Mizan, Dhaka, Bangladesh</span>
+    <nav aria-label="Footer">
+        <a href="https://www.linkedin.com/in/nowfelibnmizan" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:nowfelibnmizan@gmail.com">Email</a>
+        <a href="https://vibeschool.nowfel.dev">Vibe School</a>
+        <a href="/Nowfel-Ibn-Mizan-CV.pdf" download>CV</a>
+    </nav>
+</footer>
+
+<script>
+/* Partner-network theme: drifting partner nodes link up and send sales pulses to the hub. */
+(function () {
+    var c = document.getElementById('net');
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W, H, dpr, nodes = [], pulses = [], hub, raf = 0, visible = true, last = 0, spawnAt = 0;
+    var mouse = { x: -9999, y: -9999 };
+    var LINK = 130, SKY = '108,195,255', CORAL = '255,122,89';
+
+    function setup() {
+        var r = c.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = r.width; H = r.height;
+        c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var wide = W >= 900;
+        hub = { x: W * (wide ? 0.74 : 0.84), y: wide ? H * 0.46 : 56 };
+        var count = Math.round(Math.max(26, Math.min(72, (W * H) / 15000)));
+        nodes = [];
+        for (var i = 0; i < count; i++) {
+            nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, r: 1.4 + Math.random() * 1.8 });
+        }
+        pulses = [];
+    }
+
+    function spawn(now) {
+        var near = nodes.filter(function (n) { var dx = n.x - hub.x, dy = n.y - hub.y; return dx * dx + dy * dy < 300 * 300; });
+        if (!near.length) return;
+        var n = near[Math.floor(Math.random() * near.length)];
+        pulses.push({ n: n, t: 0, speed: 0.008 + Math.random() * 0.006 });
+        spawnAt = now + 260 + Math.random() * 380;
+    }
+
+    function draw(now) {
+        ctx.clearRect(0, 0, W, H);
+        var i, j, a, b, dx, dy, d;
+        // links between partners
+        ctx.lineWidth = 1;
+        for (i = 0; i < nodes.length; i++) {
+            a = nodes[i];
+            for (j = i + 1; j < nodes.length; j++) {
+                b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy);
+                if (d < LINK) { ctx.strokeStyle = 'rgba(' + SKY + ',' + (0.22 * (1 - d / LINK)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
             }
-            function idle() { ('requestIdleCallback' in window) ? requestIdleCallback(loadUnicorn, { timeout: 2000 }) : setTimeout(loadUnicorn, 800); }
-            if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
-        })();
-    </script>
+            // links to the hub
+            dx = a.x - hub.x; dy = a.y - hub.y; d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 300) { ctx.strokeStyle = 'rgba(' + CORAL + ',' + (0.16 * (1 - d / 300)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(hub.x, hub.y); ctx.stroke(); }
+            // links to the visitor's cursor
+            dx = a.x - mouse.x; dy = a.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
+            if (d < 170) { ctx.strokeStyle = 'rgba(' + SKY + ',' + (0.5 * (1 - d / 170)).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        }
+        // partner nodes
+        for (i = 0; i < nodes.length; i++) { a = nodes[i]; ctx.fillStyle = 'rgba(' + SKY + ',0.85)'; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.2832); ctx.fill(); }
+        // sales pulses travelling to the hub
+        for (i = 0; i < pulses.length; i++) {
+            var p = pulses[i], x = p.n.x + (hub.x - p.n.x) * p.t, y = p.n.y + (hub.y - p.n.y) * p.t;
+            ctx.fillStyle = 'rgba(' + CORAL + ',' + (0.35 + 0.65 * p.t).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.2832); ctx.fill();
+        }
+        // hub: your brand
+        var beat = reduce ? 0 : (Math.sin(now / 600) + 1) / 2;
+        ctx.fillStyle = 'rgba(' + CORAL + ',' + (0.1 + beat * 0.08).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(hub.x, hub.y, 30 + beat * 6, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = 'rgb(' + CORAL + ')';
+        ctx.beginPath(); ctx.arc(hub.x, hub.y, 12, 0, 6.2832); ctx.fill();
+    }
 
-    <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('scroll-visible');
-                }
-            });
-        }, { threshold: 0.1 });
+    function step(now) {
+        var dt = Math.min(48, now - (last || now)); last = now;
+        var k = dt / 16;
+        for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i];
+            n.x += n.vx * k; n.y += n.vy * k;
+            if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
+            if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
+        }
+        if (now > spawnAt) spawn(now);
+        pulses = pulses.filter(function (p) { p.t += p.speed * k; return p.t < 1; });
+        draw(now);
+        raf = visible ? requestAnimationFrame(step) : 0;
+    }
 
-        document.querySelectorAll('.scroll-hidden').forEach((el) => observer.observe(el));
-        document.getElementById('year').textContent = new Date().getFullYear();
-        document.querySelectorAll('[data-package]').forEach((a) => a.addEventListener('click', () => {
-            document.getElementById('f-package').value = a.dataset.package;
-        }));
+    function start() { if (!raf && visible && !reduce) { last = 0; raf = requestAnimationFrame(step); } }
 
-        // Project filters
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        filterBtns.forEach((btn) => btn.addEventListener('click', () => {
-            const f = btn.dataset.filter;
-            filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-            document.querySelectorAll('.project').forEach((p) => { p.hidden = !(f === 'all' || p.dataset.kind === f); });
-        }));
+    setup();
+    if (reduce) { for (var s = 0; s < 6; s++) spawn(0); pulses.forEach(function (p, i) { p.t = 0.15 + i * 0.13; }); draw(0); }
+    else start();
 
-        // Contact form: posts to a form service when an endpoint is set,
-        // otherwise opens the visitor's email app with the message filled in.
-        const form = document.getElementById('contact-form');
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const status = document.getElementById('form-status');
-            const d = new FormData(form);
-            const endpoint = form.dataset.endpoint;
-            if (endpoint) {
-                status.className = 'form-status'; status.textContent = 'Sending...';
-                try {
-                    const res = await fetch(endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
-                    if (!res.ok) throw new Error();
-                    form.reset(); status.className = 'form-status ok'; status.textContent = 'Thanks, your message is on its way.';
-                } catch (err) {
-                    status.className = 'form-status err'; status.textContent = 'That did not send. Please email nowfelibnmizan@gmail.com instead.';
-                }
-                return;
-            }
-            const subject = `${d.get('package')} - message from ${d.get('name')}`;
-            const bodyText = `${d.get('message') || ''}\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nTopic: ${d.get('package')}`;
-            window.location.href = `mailto:nowfelibnmizan@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-            status.className = 'form-status ok';
-            status.textContent = 'Your email app should open with the message ready to send. If it does not, email nowfelibnmizan@gmail.com.';
-        });
-    </script>
+    var resizeT;
+    window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(function () { setup(); if (reduce) draw(0); }, 150); });
+    var hero = c.parentElement;
+    hero.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting && !document.hidden; if (visible) start(); }).observe(hero);
+    }
+    document.addEventListener('visibilitychange', function () { visible = !document.hidden; if (visible) start(); });
+})();
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* Service links preselect the matching form option */
+document.querySelectorAll('[data-package]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('f-package').value = a.getAttribute('data-package'); });
+});
+
+/* Contact form: posts to a form service when an endpoint is set, otherwise opens the visitor's email app */
+(function () {
+    var form = document.getElementById('contact-form');
+    var status = document.getElementById('form-status');
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
+        if (!name || !email || !msg || !form.email.checkValidity()) {
+            status.textContent = 'Add your name, a valid email and a message, then send again.';
+            (!name ? form.name : (!email || !form.email.checkValidity()) ? form.email : form.message).focus();
+            return;
+        }
+        var topic = form.package.value;
+        var endpoint = form.getAttribute('data-endpoint');
+        if (endpoint) {
+            status.textContent = 'Sending...';
+            fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+                .then(function (r) { if (!r.ok) throw 0; form.reset(); status.textContent = 'Sent. Thanks for getting in touch.'; })
+                .catch(function () { status.textContent = 'That didn\'t send. Email nowfelibnmizan@gmail.com instead.'; });
+            return;
+        }
+        var subject = topic + ' - message from ' + name;
+        var body = msg + '\n\nName: ' + name + '\nEmail: ' + email + '\nTopic: ' + topic;
+        window.location.href = 'mailto:nowfelibnmizan@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        status.textContent = 'Your email app should open with the message ready to send.';
+    });
+})();
+</script>
 </body>
 </html>
